@@ -1,0 +1,13 @@
+This folder should connects the user interface to the model, which stores the data and applies the rules. The controllers receive user actions, call the model, and update the view.
+
+All the different Files:
+
+ansicht.py defines the methods that a view must provide. LagerAnsicht adds methods for the warehouse view. These protocols keep each controller linked only to the view methods it needs.
+
+lager_controller.py handles products, stock, suppliers, and sales. It also listens for model changes and updates the view.
+
+login_controller.py handles account setup and login, and shows login errors in the view.
+
+test_controller.py checks the login and warehouse controllers. It uses a test view and a temporary model.
+
+Each file has one main job and the login code stays apart from warehouse code. View methods stay in one place, so the it is easier to read and test.
