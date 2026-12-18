@@ -1,0 +1,210 @@
+/* =====================================================
+   MOLKEREI-LAGERVERWALTUNG – ZENTRALES DESIGN.
+   ===================================================== */
+
+/* Hauptfenster und Dialoge */
+QMainWindow, QDialog {
+    background: #F2F5FA;
+    color: #e0c8c8;
+}
+
+/* Standard-Schriftfarbe für normale Texte und Beschriftungen */
+QWidget {
+    color: #202020;
+    font-family: 'Segoe UI';
+    font-size: 14px;
+}
+
+/* Linke Navigationsleiste */
+QFrame#sidebar {
+    background: #102D4F;
+}
+
+/* Logo und Untertitel in der Seitenleiste */
+QLabel#brand {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+QLabel#sidebarSubtitle {
+    color: #B9D9FA;
+    padding-left: 9px;
+}
+
+/* Obere Leiste und Seitentitel */
+QFrame#topbar {
+    background: white;
+    border-bottom: 1px solid #D5DFEC;
+}
+QLabel#pageTitle {
+    color: #202020;
+    font-size: 25px;
+    font-weight: bold;
+}
+/* Dezente Zusatzinformationen und Untertitel */
+QLabel#muted {
+    color: #64748B;
+}
+
+/* Navigationsschaltflächen: weißer Text auf dunklem Hintergrund */
+QPushButton {
+    border: 0;
+    border-radius: 5px;
+    padding: 10px 13px;
+}
+QPushButton#navButton, QPushButton#subNavButton {
+    background: transparent;
+    color: white;
+    text-align: left;
+    padding: 12px 10px;
+}
+/* Markierung des ausgewählten Menüpunktes bzw. Hover-Effekt */
+QPushButton#navButton:hover,
+QPushButton#navButton:checked,
+QPushButton#subNavButton:hover,
+QPushButton#subNavButton:checked {
+    background: #1769C2;
+}
+QPushButton#subNavButton {
+    font-size: 12px;
+}
+
+/* Aktionsschaltflächen: Hauptaktion, Nebenaktion und Löschen */
+QPushButton#primaryButton {
+    background: #1769C2;
+    color: white;
+    font-weight: bold;
+}
+QPushButton#secondaryButton {
+    background: #64748B;
+    color: white;
+}
+QPushButton#dangerButton {
+    background: #C62828;
+    color: white;
+}
+QPushButton#logoutButton {
+    background: #29496B;
+    color: white;
+    text-align: left;
+}
+
+/* Eingabefelder und Dropdowns:
+   Schwarze/dunkle Schrift für gut lesbare Eingaben und Auswahlwerte */
+QLineEdit, QComboBox {
+    background: white;
+    color: #202020;
+    border: 1px solid #CBD5E1;
+    border-radius: 5px;
+    padding: 9px;
+    min-height: 20px;
+}
+/* Deaktivierte Eingabefelder werden optisch abgeschwächt */
+QLineEdit:disabled {
+    background: #E2E8F0;
+    color: #64748B;
+}
+
+/* Tabellen: dunkle Schrift, heller Hintergrund und feine Gitternetzlinien */
+QTableWidget {
+    background: white;
+    color: #202020;
+    border: 1px solid #D5DFEC;
+    gridline-color: #E8EDF4;
+    selection-background-color: #B9D9FA;
+    selection-color: #202020;
+}
+/* Spaltenüberschriften der Tabellen */
+QHeaderView, QTableCornerButton::section {
+    background: white;
+    border: 0;
+}
+
+QHeaderView::section {
+    background: #DCEBFA;
+    color: #202020;
+    padding: 10px;
+    border: 0;
+    font-weight: bold;
+}
+
+/* Statistik-Karten auf der Übersichtsseite */
+QFrame#statCard {
+    background: white;
+    border: 1px solid #D5DFEC;
+    border-radius: 7px;
+}
+QLabel#statNumber {
+    color: #1769C2;
+    font-size: 26px;
+    font-weight: bold;
+}
+QFrame#statCardGelb {
+    background: #FFF6D6;
+    border: 2px solid #F2B705;
+    border-radius: 7px;
+}
+QLabel#statNumberGelb {
+    color: #A66F00;
+    font-size: 26px;
+    font-weight: bold;
+}
+QFrame#statCardRot {
+    background: #FDE2E2;
+    border: 2px solid #E53935;
+    border-radius: 7px;
+}
+QLabel#statNumberRot {
+    color: #C62828;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* Überschriften innerhalb einzelner Inhaltsbereiche */
+QLabel#sectionTitle {
+    font-size: 18px;
+    font-weight: bold;
+    color: #202020;
+}
+/* Warnhinweise bei kritischen Lagerbeständen */
+QLabel#warningLabel {
+    background: #FDE2E2;
+    color: #C62828;
+    padding: 12px;
+    border-radius: 5px;
+}
+/* Hinweis unter Mindestbestand */
+QLabel#cautionLabel {
+    background: #FFF6D6;
+    color: #8A5A00;
+    padding: 12px;
+    border-radius: 5px;
+}
+/* Box mit zusätzlichen Lieferanteninformationen */
+QLabel#detailBox {
+    background: white;
+    color: #202020;
+    border: 1px solid #D5DFEC;
+    border-radius: 6px;
+    padding: 14px;
+}
+/* Angemeldeter Benutzer am unteren Ende der Seitenleiste */
+QLabel#userLabel {
+    color: #DCEBFA;
+    padding: 10px 6px;
+    border-top: 1px solid #527496;
+}
+
+/* Elemente im Anmeldefenster */
+QLabel#loginLogo {
+    font-size: 38px;
+}
+QLabel#loginTitle {
+    font-size: 25px;
+    font-weight: bold;
+    color: #202020;
+}
+/* Fehlermeldungen bei falschen oder fehlenden Anmeldedaten */
+QLabel#errorLabel {
+    color: #C62828;
+}
