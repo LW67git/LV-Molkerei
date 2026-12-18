@@ -51,11 +51,4 @@ Die View ist auf die Zusammenarbeit mit beiden anderen Bereichen angewiesen:
 
 Durch die Entwicklung der View habe ich gelernt, eine grafische Benutzeroberfläche übersichtlich aufzubauen und mehrere Ansichten in einer Anwendung zu verbinden. Besonders wichtig war für mich das MVC-Prinzip: Die View soll Benutzereingaben entgegennehmen und Daten anzeigen, aber keine fachlichen Lagerregeln selbst berechnen. Außerdem habe ich gelernt, wie wichtig klare Schnittstellen zum Controller und Model sind. Für zukünftige Projekte würde ich die Schnittstellen früher abstimmen, GUI-Tests früher einplanen und Änderungen regelmäßiger dokumentieren.
 
-## 6. Offene Nachweise vor der Abgabe
 
-- [ ] Alle View-User-Stories anhand der Akzeptanzkriterien praktisch prüfen.
-- [ ] Fehlerfälle testen: leere Pflichtfelder, ungültige Mengen, keine Suchtreffer und fehlgeschlagene Datenladung.
-- [ ] Gemeinsame Tests mit Model und Controller dokumentieren.
-- [ ] Technikwahl in der Projektdokumentation auf PySide6 abstimmen.
-- [ ] Tatsächliche Commit-IDs und Entwicklungsdaten in `view/CHANGELOG.md` ergänzen.
-- [ ] Bestätigen, dass die beschriebenen Funktionen im finalen gemeinsamen Stand weiterhin funktionieren.
