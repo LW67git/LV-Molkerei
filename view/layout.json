@@ -1,0 +1,85 @@
+{
+    "pages": [
+        {
+            "id": "products",
+            "title": "Produktübersicht"
+        },
+        {
+            "id": "add",
+            "title": "Artikel hinzufügen"
+        },
+        {
+            "id": "edit",
+            "title": "Artikel bearbeiten"
+        },
+        {
+            "id": "delete",
+            "title": "Artikel entfernen"
+        },
+        {
+            "id": "incoming",
+            "title": "Wareneingang"
+        },
+        {
+            "id": "outgoing",
+            "title": "Warenausgang"
+        },
+        {
+            "id": "suppliers",
+            "title": "Lieferanten"
+        },
+        {
+            "id": "minimum_stock",
+            "title": "Unter Mindestbestand"
+        },
+        {
+            "id": "sale",
+            "title": "Verkauf"
+        }
+    ],
+    "navigation": [
+        {
+            "id": "products",
+            "title": "Produktübersicht"
+        },
+        {
+            "id": "article_management",
+            "title": "Artikel ändern",
+            "type": "dropdown",
+            "children": [
+                {
+                    "id": "add",
+                    "title": "Artikel hinzufügen"
+                },
+                {
+                    "id": "edit",
+                    "title": "Artikel bearbeiten"
+                },
+                {
+                    "id": "delete",
+                    "title": "Artikel entfernen"
+                }
+            ]
+        },
+        {
+            "id": "incoming",
+            "title": "Wareneingang"
+        },
+        {
+            "id": "outgoing",
+            "title": "Warenausgang"
+        },
+        {
+            "id": "suppliers",
+            "title": "Lieferanten"
+        },
+        {
+            "id": "minimum_stock",
+            "title": "Unter Mindestbestand"
+        },
+        {
+            "id": "sale",
+            "title": "Verkauf"
+        }
+    ]
+}
