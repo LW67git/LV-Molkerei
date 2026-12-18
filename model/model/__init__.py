@@ -1,5 +1,5 @@
 from .auswertung import (
-    AuswertungsStrategie, KategorieStrategie, MindestbestandStrategie, UebersichtStrategie,
+    AuswertungsStrategie, KategorieStrategie, MindestbestandStrategie, NichtVerfuegbarStrategie, UebersichtStrategie,
     WarenwertStrategie,
 )
 from .beispieldaten import beispieldaten_laden
