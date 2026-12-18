@@ -35,6 +35,10 @@
         {
             "id": "sale",
             "title": "Verkauf"
+        },
+        {
+            "id": "unavailable",
+            "title": "Produkt nicht verfügbar"
         }
     ],
     "navigation": [
@@ -76,6 +80,10 @@
         {
             "id": "minimum_stock",
             "title": "Unter Mindestbestand"
+        },
+        {
+            "id": "unavailable",
+            "title": "Nicht verfügbar"
         },
         {
             "id": "sale",

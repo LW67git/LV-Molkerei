@@ -4,7 +4,8 @@
 import json
 from pathlib import Path
 from typing import TYPE_CHECKING
-from PySide6.QtCore import Signal
+from PySide6.QtCore import QRegularExpression, Signal
+from PySide6.QtGui import QRegularExpressionValidator
 from PySide6.QtWidgets import (
     QMainWindow, QWidget, QDialog, QDialogButtonBox, QHBoxLayout, QVBoxLayout, QFormLayout, QLabel,
     QPushButton, QFrame, QStackedWidget, QAbstractItemView, QTableWidget, QTableWidgetItem,
@@ -26,8 +27,10 @@ class WarehouseWindow(QMainWindow):
         super().__init__()
         self.username = username
         self.products = []
-        self.kennzahlen = {"artikel": 0, "kategorien": 0, "ausreichend": 0, "unter_mindestbestand": 0}
+        self.kennzahlen = {"artikel": 0, "kategorien": 0, "ausreichend": 0,
+                           "unter_mindestbestand": 0, "nicht_verfuegbar": 0}
         self.kritisch = []
+        self.nicht_verfuegbar = []
         self.suppliers = []
         self.warenkorb = None
         self.product_table_widget = None
@@ -53,10 +56,11 @@ class WarehouseWindow(QMainWindow):
         self.show_page(0)
 
     # Methoden, die der Controller aufruft
-    def produkte_anzeigen(self, produkte, kennzahlen, kritisch):
+    def produkte_anzeigen(self, produkte, kennzahlen, kritisch, nicht_verfuegbar):
         self.products = produkte
         self.kennzahlen = kennzahlen
         self.kritisch = kritisch
+        self.nicht_verfuegbar = nicht_verfuegbar
         if self.stack.count():
             self.show_page(self.page)
 
@@ -115,6 +119,7 @@ class WarehouseWindow(QMainWindow):
         self.add_nav(side,5,"↑   Warenausgang")
         self.add_nav(side,6,"▤   Lieferanten")
         self.add_nav(side,7,"⚠   Unter Mindestbestand")
+        self.add_nav(side,9,"⛔   Nicht verfügbar")
         self.add_nav(side,8,"▣   Verkauf")
         side.addStretch()
         user = QLabel(f"Angemeldet: {self.username}\nAdministrator")
@@ -202,11 +207,17 @@ class WarehouseWindow(QMainWindow):
         elif page == 7:
             layout.addLayout(self.stats())
             warning = QLabel("Artikel unter dem Mindestbestand")
-            warning.setObjectName("warningLabel")
+            warning.setObjectName("cautionLabel")
             layout.addWidget(warning)
             layout.addWidget(self.minimum_table(),1)
         elif page == 8:
             self.sale_page(layout)
+        elif page == 9:
+            layout.addLayout(self.stats())
+            warning = QLabel("Diese Artikel haben keinen Bestand mehr")
+            warning.setObjectName("warningLabel")
+            layout.addWidget(warning)
+            layout.addWidget(self.unavailable_table(),1)
         layout.addStretch()
         return w
 
@@ -241,17 +252,19 @@ class WarehouseWindow(QMainWindow):
         # Kennzahlen aus dem Model als Karten darstellen.
         row = QHBoxLayout()
         vals = [
-            ("Artikel gesamt", self.kennzahlen["artikel"]),
-            ("Produktgruppen", self.kennzahlen["kategorien"]),
-            ("Bestand ausreichend", self.kennzahlen["ausreichend"]),
-            ("Unter Mindestbestand", self.kennzahlen["unter_mindestbestand"]),
+            ("Artikel gesamt", self.kennzahlen["artikel"], ""),
+            ("Produktgruppen", self.kennzahlen["kategorien"], ""),
+            ("Bestand ausreichend", self.kennzahlen["ausreichend"], ""),
+            ("Unter Mindestbestand", self.kennzahlen["unter_mindestbestand"], "Gelb"),
+            ("Nicht verfügbar", self.kennzahlen["nicht_verfuegbar"], "Rot"),
         ]
-        for label,value in vals:
+        for label,value,farbe in vals:
+            # Gelbe bzw. rote Karten heben Warnungen hervor (Styles in style.css).
             card = QFrame()
-            card.setObjectName("statCard")
+            card.setObjectName("statCard" + farbe)
             box = QVBoxLayout(card)
             l = QLabel(label); l.setObjectName("muted")
-            n = QLabel(str(value)); n.setObjectName("statNumber")
+            n = QLabel(str(value)); n.setObjectName("statNumber" + farbe)
             box.addWidget(l); box.addWidget(n); row.addWidget(card)
         return row
 
@@ -263,6 +276,7 @@ class WarehouseWindow(QMainWindow):
         t.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         t.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         t.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
+        t.horizontalHeader().setStretchLastSection(True)
         t.verticalHeader().setVisible(False)
         self._fill_product_table(t, self.products)
         t.cellDoubleClicked.connect(lambda row, _column: self.edit_product(t, row))
@@ -271,9 +285,8 @@ class WarehouseWindow(QMainWindow):
     def _fill_product_table(self, table, products):
         table.setRowCount(len(products))
         for r,p in enumerate(products):
-            status = "Kritisch" if p.unter_mindestbestand else "OK"
             vals = [p.artikel_nr, p.bezeichnung, p.kategorie, p.preis_text, p.bestand_text,
-                    p.mindestbestand_text, p.ean or "", status]
+                    p.mindestbestand_text, p.ean or "", p.status]
             for c,val in enumerate(vals):
                 table.setItem(r,c,QTableWidgetItem(val))
 
@@ -292,6 +305,18 @@ class WarehouseWindow(QMainWindow):
         t.verticalHeader().setVisible(False)
         for r,p in enumerate(self.kritisch):
             vals = [p.artikel_nr, p.bezeichnung, p.bestand_text, p.mindestbestand_text, p.fehlmenge_text]
+            for c,val in enumerate(vals): t.setItem(r,c,QTableWidgetItem(val))
+        return t
+
+    def unavailable_table(self):
+        # Ergebnis der Auswertung „nicht verfügbar“ (Bestand 0) aus dem Model anzeigen.
+        t = QTableWidget(len(self.nicht_verfuegbar),4)
+        t.setHorizontalHeaderLabels(["Artikel-ID","Bezeichnung","Kategorie","Mindestbestand"])
+        t.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        t.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        t.verticalHeader().setVisible(False)
+        for r,p in enumerate(self.nicht_verfuegbar):
+            vals = [p.artikel_nr, p.bezeichnung, p.kategorie, p.mindestbestand_text]
             for c,val in enumerate(vals): t.setItem(r,c,QTableWidgetItem(val))
         return t
 
@@ -517,6 +542,9 @@ class WarehouseWindow(QMainWindow):
             ("email", "E-Mail"),
         ):
             field = QLineEdit(getattr(supplier, key) if supplier else "")
+            if key == "telefon":
+                # Nur Ziffern, Leerzeichen und ein + am Anfang eintippbar
+                field.setValidator(QRegularExpressionValidator(QRegularExpression(r"^\+?[0-9 ]*$"), field))
             fields[key] = field
             form.addRow(label, field)
         status = QComboBox()

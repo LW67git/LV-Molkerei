@@ -139,6 +139,26 @@ QLabel#statNumber {
     font-size: 26px;
     font-weight: bold;
 }
+QFrame#statCardGelb {
+    background: #FFF6D6;
+    border: 2px solid #F2B705;
+    border-radius: 7px;
+}
+QLabel#statNumberGelb {
+    color: #A66F00;
+    font-size: 26px;
+    font-weight: bold;
+}
+QFrame#statCardRot {
+    background: #FDE2E2;
+    border: 2px solid #E53935;
+    border-radius: 7px;
+}
+QLabel#statNumberRot {
+    color: #C62828;
+    font-size: 26px;
+    font-weight: bold;
+}
 
 /* Überschriften innerhalb einzelner Inhaltsbereiche */
 QLabel#sectionTitle {
@@ -150,6 +170,13 @@ QLabel#sectionTitle {
 QLabel#warningLabel {
     background: #FDE2E2;
     color: #C62828;
+    padding: 12px;
+    border-radius: 5px;
+}
+/* Hinweis unter Mindestbestand */
+QLabel#cautionLabel {
+    background: #FFF6D6;
+    color: #8A5A00;
     padding: 12px;
     border-radius: 5px;
 }
