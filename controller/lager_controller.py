@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from model import (ABGANG, ABGANGSGRUENDE, EINHEITEN, KATEGORIEN, LIEFERANT_STATUS, ZUGANG,Beobachter, LagerModel, MindestbestandStrategie, ModelError, UebersichtStrategie,)
+from model import (ABGANG, ABGANGSGRUENDE, EINHEITEN, KATEGORIEN, LIEFERANT_STATUS, ZUGANG,Beobachter, LagerModel, MindestbestandStrategie, ModelError, NichtVerfuegbarStrategie, UebersichtStrategie,)
 
 from .ansicht import LagerAnsicht
 
@@ -67,6 +67,7 @@ class LagerController(Beobachter):
             self._model.load_products(),
             self._model.evaluate(UebersichtStrategie()),
             self._model.evaluate(MindestbestandStrategie()),
+            self._model.evaluate(NichtVerfuegbarStrategie()),
         )
 
     def produkte_suchen(self, begriff: str, kategorie: str = "") -> None:

@@ -4,7 +4,6 @@ from typing import Protocol
 
 from model import Lieferant, Produkt, Warenkorb
 
-
 class Ansicht(Protocol):
     """Defines the basic methods for a view."""
 
@@ -17,7 +16,6 @@ class Ansicht(Protocol):
         """
         ...
 
-
 class LagerAnsicht(Ansicht, Protocol):
     """Defines the methods for the warehouse view."""
 
@@ -29,15 +27,14 @@ class LagerAnsicht(Ansicht, Protocol):
         """
         ...
 
-    def produkte_anzeigen(
-        self, produkte: list[Produkt], kennzahlen: dict[str, int], kritisch: list[Produkt], /
-    ) -> None:
+    def produkte_anzeigen(self,produkte: list[Produkt],kennzahlen: dict[str, int],kritisch: list[Produkt],nicht_verfuegbar: list[Produkt],/,) -> None:
         """Shows the warehouse products.
 
         Args:
             produkte (list[Produkt]): The product list.
             kennzahlen (dict[str, int]): Important warehouse numbers.
             kritisch (list[Produkt]): Products with low stock.
+            nicht_verfuegbar (list[Produkt]): Products without stock.
         """
         ...
 
