@@ -10,7 +10,7 @@ nachträglich anhand des Git-Repositories ergänzt werden.
 > Das Datum bezeichnet den Abgleich mit dem bereitgestellten Projektstand,
 > nicht automatisch den tatsächlichen Umsetzungstag jeder Funktion.
 
-| Datum | Beitragende Person | Änderung und Zweck | Betroffene Komponente | Arbeitspaket / Bezug |
+| Datum | Beitragende Person | Änderung und Zweck | Betroffene Komponente | Arbeitspaket / Bezug | 
 |---|---|---|---|---|---|
 | 18.12.26 | Max Pechlaner | Hauptfenster mit linker Navigation, Kopfbereich und wechselbarem Inhaltsbereich umgesetzt. Dient als einheitlicher Einstieg in die Lagerverwaltung. | `view/view.py` – `WarehouseWindow`, `build()`, `show_page()` | View: Hauptfenster und Navigation; User Story „Navigation und Produktübersicht“ | 
 | 18.12.26 | Max Pechlaner | Produktübersicht mit Kennzahlen, Suche, Kategorieauswahl und Produkttabelle umgesetzt. Damit können Lagerdaten übersichtlich angezeigt und gefiltert werden. | `view/view.py` – `overview_page()`, `stats()`, `product_table()` | View: Produktübersicht und Suche |
