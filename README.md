@@ -1,6 +1,6 @@
 # Molkerei – Lagerverwaltung
 
-Eine Python-Anwendung zur Verwaltung von Produkten und Lagerbeständen in einer Molkereiabteilung. Das Projekt wurde im Rahmen des Schulprojekts der **4BHWII** entwickelt.
+Eine Python-Anwendung zur Verwaltung von Produkten und Lagerbeständen in einer Molkereiabteilung. 
 
 Die Anwendung ermöglicht die Verwaltung von Molkereiprodukten, die Übersicht über Lagerbestände sowie die Durchführung von Lagerbewegungen.
 
