@@ -11,7 +11,7 @@ nachträglich anhand des Git-Repositories ergänzt werden.
 > nicht automatisch den tatsächlichen Umsetzungstag jeder Funktion.
 
 | Datum | Beitragende Person | Änderung und Zweck | Betroffene Komponente | Arbeitspaket / Bezug | 
-|---|---|---|---|---|---|
+|---|---|---|---|---|
 | 18.12.26 | Max Pechlaner | Hauptfenster mit linker Navigation, Kopfbereich und wechselbarem Inhaltsbereich umgesetzt. Dient als einheitlicher Einstieg in die Lagerverwaltung. | `view/view.py` – `WarehouseWindow`, `build()`, `show_page()` | View: Hauptfenster und Navigation; User Story „Navigation und Produktübersicht“ | 
 | 18.12.26 | Max Pechlaner | Produktübersicht mit Kennzahlen, Suche, Kategorieauswahl und Produkttabelle umgesetzt. Damit können Lagerdaten übersichtlich angezeigt und gefiltert werden. | `view/view.py` – `overview_page()`, `stats()`, `product_table()` | View: Produktübersicht und Suche |
 | 18.12.26 | Max Pechlaner | Untermenü „Artikel ändern“ mit den Ansichten Hinzufügen, Bearbeiten und Entfernen ergänzt. Dient zur gebündelten Navigation der Artikelverwaltung. | `view/view.py` – `toggle_menu()`, `article_form()` | View: Artikelverwaltung; User Stories Artikel hinzufügen/bearbeiten/entfernen |
