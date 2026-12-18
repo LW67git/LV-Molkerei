@@ -42,3 +42,8 @@
 - Fixed errors found during testing.
 - Checked that model changes update the view.
 - Prepared and pushed the latest changes to Git.
+
+## 18.12.2026
+
+- Additional Bugfixes
+- Added addiational not available strategy

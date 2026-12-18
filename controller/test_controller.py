@@ -6,7 +6,7 @@ from datetime import date, timedelta
 # Projekt- und Model-Ordner zum Suchpfad hinzufügen (für den Play-Button)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-sys.path.insert(0, os.path.join(ROOT, "LV_Molkerei-Model"))
+sys.path.insert(0, os.path.join(ROOT, "model"))
 
 from model import LagerModel, benutzer
 from controller import LagerController, LoginController
