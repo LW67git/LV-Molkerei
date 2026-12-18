@@ -23,6 +23,19 @@ class Produkt:
         return self.bestand < self.mindestbestand
 
     @property
+    def nicht_verfuegbar(self):
+        return self.bestand == 0
+
+    @property
+    def status(self):
+        """Leer (Bestand 0), Kritisch (unter Mindestbestand) oder OK."""
+        if self.nicht_verfuegbar:
+            return "Leer"
+        if self.unter_mindestbestand:
+            return "Kritisch"
+        return "OK"
+
+    @property
     def fehlmenge(self):
         """Menge, die bis zum Mindestbestand fehlt."""
         return max(0, self.mindestbestand - self.bestand)
