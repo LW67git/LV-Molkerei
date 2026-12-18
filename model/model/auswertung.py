@@ -20,8 +20,17 @@ class MindestbestandStrategie(AuswertungsStrategie):
     name = "Unter Mindestbestand"
 
     def auswerten(self, produkte):
-        zu_wenig = [p for p in produkte if p.unter_mindestbestand]
+        zu_wenig = [p for p in produkte if p.unter_mindestbestand and not p.nicht_verfuegbar]
         return sorted(zu_wenig, key=lambda p: p.fehlmenge, reverse=True)
+
+
+class NichtVerfuegbarStrategie(AuswertungsStrategie):
+    """Produkte ohne Bestand."""
+
+    name = "Nicht verfügbar"
+
+    def auswerten(self, produkte):
+        return [p for p in produkte if p.nicht_verfuegbar]
 
 
 class WarenwertStrategie(AuswertungsStrategie):
@@ -57,10 +66,12 @@ class UebersichtStrategie(AuswertungsStrategie):
     name = "Übersicht"
 
     def auswerten(self, produkte):
-        unter = sum(1 for p in produkte if p.unter_mindestbestand)
+        nicht_verfuegbar = sum(1 for p in produkte if p.nicht_verfuegbar)
+        unter = sum(1 for p in produkte if p.unter_mindestbestand and not p.nicht_verfuegbar)
         return {
             "artikel": len(produkte),
             "kategorien": len({p.kategorie for p in produkte}),
-            "ausreichend": len(produkte) - unter,
+            "ausreichend": len(produkte) - unter - nicht_verfuegbar,
             "unter_mindestbestand": unter,
+            "nicht_verfuegbar": nicht_verfuegbar,
         }

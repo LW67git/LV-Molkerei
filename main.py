@@ -1,65 +1,71 @@
 import sys
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "model"))
+
 from PySide6.QtWidgets import QApplication
 
-ROOT = Path(__file__).resolve().parent
-MODEL_PATH = ROOT / "LV_Molkerei-Model"
-if str(MODEL_PATH) not in sys.path:
-    sys.path.insert(0, str(MODEL_PATH))
-
-from model import LagerModel
+from model import LagerModel, beispieldaten_laden
 from controller import LagerController, LoginController
-from Molkerei_GUI.view.login_view import LoginWindow
-from Molkerei_GUI.view.view import WarehouseWindow
+from view.login_view import LoginWindow
+from view.view import WarehouseWindow
+
+DB_PFAD = ROOT / "molkerei.db"
 
 
 class Application:
-    """Startet mit dem Login und wechselt danach ins Hauptfenster."""
+    """Verbindet Model, View und Controller und steuert Login und Hauptfenster."""
 
     def __init__(self) -> None:
-        self.model = LagerModel(str(ROOT / "molkerei.db"))
+        self.model = LagerModel(str(DB_PFAD))
         self.model.ensure_default_admin()
+        beispieldaten_laden(self.model)
         self.login_controller = LoginController(self.model)
         self.lager_controller: LagerController | None = None
-        self.main: WarehouseWindow | None = None
         self.login: LoginWindow | None = None
-        self.show_login()
+        self.hauptfenster: WarehouseWindow | None = None
 
-    def show_login(self) -> None:
+    def login_anzeigen(self) -> None:
+        """Öffnet das Login-Fenster."""
         self.login = LoginWindow(self.login_controller)
         self.login_controller.view = self.login
-        self.login.login_successful.connect(self.open_main)
+        self.login.login_successful.connect(self.hauptfenster_oeffnen)
         self.login.show()
 
-    def open_main(self, username: str) -> None:
+    def hauptfenster_oeffnen(self, benutzername: str) -> None:
+        """Schließt das Login und öffnet die Lagerverwaltung."""
         if self.login is not None:
             self.login.close()
-        self.main = WarehouseWindow(username)
-        self.lager_controller = LagerController(self.model, self.main)
-        self.main.controller_setzen(self.lager_controller)
-        self.main.logout_requested.connect(self.back_to_login)
-        self.main.show()
+        self.hauptfenster = WarehouseWindow(benutzername)
+        self.lager_controller = LagerController(self.model, self.hauptfenster)
+        self.hauptfenster.controller_setzen(self.lager_controller)
+        self.hauptfenster.logout_requested.connect(self.abmelden)
+        self.hauptfenster.show()
 
-    def back_to_login(self) -> None:
+    def abmelden(self) -> None:
+        """Beendet die Sitzung und zeigt wieder das Login."""
         if self.lager_controller is not None:
             self.lager_controller.beenden()
-        if self.main is not None:
-            self.main.close()
-        self.show_login()
+            self.lager_controller = None
+        if self.hauptfenster is not None:
+            self.hauptfenster.close()
+            self.hauptfenster = None
+        self.login_anzeigen()
 
-    def close(self) -> None:
+    def schliessen(self) -> None:
+        """Schließt die Datenbankverbindung."""
         self.model.close()
 
 
 def main() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("Molkerei Lagerverwaltung")
-    application = Application()
-    app.aboutToQuit.connect(application.close)
+    anwendung = Application()
+    app.aboutToQuit.connect(anwendung.schliessen)
+    anwendung.login_anzeigen()
     return app.exec()
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
