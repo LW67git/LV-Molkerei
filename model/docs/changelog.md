@@ -42,9 +42,9 @@
 - Mit dem Testen der einzelnen Model-Bestandteile begonnen
 
 ## 16.12.2026
-- Klassenstruktur abgeschlossen (AP #273)
-- Datenbankintegration abgeschlossen (AP #275)
-- Kernaufgaben laut Projektplan abgeschlossen (AP #283)
+- Klassenstruktur abgeschlossen
+- Datenbankintegration abgeschlossen
+- Kernaufgaben laut Projektplan abgeschlossen
 - Unit-Tests für das Model geschrieben und ausgeführt
 - Beim Testen gefundene Fehler behoben
 - Model für die Anbindung an Controller und View vorbereitet
